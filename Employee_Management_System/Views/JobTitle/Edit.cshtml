@@ -1,0 +1,91 @@
+﻿@model Employee_Management_System.Models.JobTitle
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = ViewData["Title"] + " Job Title";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">
+            <i class="fas fa-user-tie me-2"></i>@ViewData["Title"]
+        </h2>
+        <a asp-action="ShowAll" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-1"></i> Back to Job Titles
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form asp-action="SaveEdit" method="post">
+                <input type="hidden" asp-for="Id" />
+                @if (ViewData.ModelState[""]?.Errors.Count > 0)
+                {
+                    <div class="text-danger">
+                        @foreach (var err in ViewData.ModelState[""].Errors)
+                        {
+                            <p>@err.ErrorMessage</p>
+                        }
+                    </div>
+                }
+
+                <div class="mb-4">
+                    <label asp-for="Title" class="form-label">Job Title Name</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-heading"></i></span>
+                        <input asp-for="Title" class="form-control" placeholder="Enter job title (e.g., Senior Developer)" />
+                    </div>
+                    <span asp-validation-for="Title" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="fas fa-save me-2"></i> Save Changes
+                    </button>
+                    <a asp-action="ShowAll" class="btn btn-outline-secondary px-4">
+                        <i class="fas fa-times me-2"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 12px;
+            border: none;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            padding: 10px 15px;
+        }
+
+        .input-group-text {
+            border-radius: 8px 0 0 8px;
+            background-color: #f8f9fa;
+        }
+
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .alert {
+            border-radius: 8px;
+        }
+    </style>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('input[name="Title"]').focus();
+        });
+    </script>
+}

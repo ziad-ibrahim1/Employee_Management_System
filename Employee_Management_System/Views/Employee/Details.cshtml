@@ -1,0 +1,140 @@
+﻿@model Employee
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Employee Details";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-person-badge me-2"></i>Employee Details
+        </h2>
+        <a asp-controller="Employee" asp-action="ShowAll" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Back to List
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3 text-center">
+                    <div class="mb-4">
+                        @if (!string.IsNullOrEmpty(Model.ProfileImagePath))
+                        {
+                            <img src="@Model.ProfileImagePath" alt="Employee Image"
+                                 class=" rounded-circle object-fit-cover"
+                                 onerror="this.src='/images/default.jpg'" />
+                        }
+                        else
+                        {
+                            <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
+                                 style="width: 200px; height: 200px; margin: 0 auto;">
+                                <i class="bi bi-person text-muted" style="font-size: 4rem;"></i>
+                            </div>
+                        }
+                    </div>
+                    <div class="text-center">
+                        <h4 class="mb-1">@Model.FullName</h4>
+                        <span class="badge bg-primary bg-opacity-10 text-primary">
+                            @Model.jobTitle?.Title
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-md-9">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-muted small">Email Address</label>
+                                <div class="p-2 bg-light rounded">
+                                    <a href="mailto:@Model.Email" class="text-decoration-none">@Model.Email</a>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted small">Phone Number</label>
+                                <div class="p-2 bg-light rounded">@Model.PhoneNumber</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted small">Department</label>
+                                <div class="p-2 bg-light rounded">
+                                    <span class="badge bg-primary bg-opacity-10 text-primary">
+                                        @Model.department?.Name
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-muted small">Salary</label>
+                                <div class="p-2 bg-light rounded">@Model.Salary.ToString("C")</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted small">Hire Date</label>
+                                <div class="p-2 bg-light rounded">@Model.HireDate.ToString("dd MMMM yyyy")</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted small">Employment Duration</label>
+                                <div class="p-2 bg-light rounded">
+                                    @{
+                                        var duration = DateTime.Now - Model.HireDate;
+                                        var years = duration.Days / 365;
+                                        var months = (duration.Days % 365) / 30;
+                                    }
+                                    @years years @months months
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mt-4">
+        <a asp-controller="Employee" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary me-2">
+            <i class="bi bi-pencil-square me-1"></i> Edit Employee
+        </a>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 12px;
+            border: none;
+        }
+
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .bg-light {
+            background-color: #f8f9fa !important;
+        }
+
+        .rounded {
+            border-radius: 8px !important;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        img {
+            width: 200px;
+            height: 200px;
+            border: 3px solid #dee2e6;
+            padding: 0;
+            background-color: #fff;
+        }
+       
+    </style>
+}

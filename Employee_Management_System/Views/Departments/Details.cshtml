@@ -1,0 +1,150 @@
+﻿@model Employee_Management_System.Models.Department
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Department Details";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">
+            <i class="fa-solid fa-building me-2"></i>Departments
+            Details
+        </h2>
+        <a asp-action="ShowAll" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Back to Departments
+        </a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="d-flex align-items-center">
+                <div class="bg-primary bg-opacity-10 p-3 rounded me-3">
+                    <i class="bi bi-building text-primary fs-4"></i>
+                </div>
+                <div>
+                    <h4 class="mb-1">@Model.Name</h4>
+                    <div class="d-flex align-items-center">
+                        <span class="badge bg-primary bg-opacity-10 text-primary me-2">
+                            <i class="bi bi-people me-1"></i> @Model.Employees?.Count() Employees
+                        </span>
+                        <span class="text-muted small">
+                            Average Salary: @(Model.Employees?.Any() == true ? Model.Employees.Average(e => e.Salary).ToString("C") : "N/A")
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white border-0 py-3">
+            <h5 class="mb-0">
+                <i class="bi bi-people me-2"></i>Department Employees
+            </h5>
+        </div>
+        <div class="card-body p-0">
+            @if (Model.Employees != null && Model.Employees.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 60px;"></th>
+                                <th>Employee</th>
+                                <th>Job Title</th>
+                                <th>Contact</th>
+                                <th>Salary</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var emp in Model.Employees)
+                            {
+                                <tr>
+                                    <td>
+                                        <img src="@emp.ProfileImagePath" onerror="this.src='/images/default.jpg'"
+                                             class="rounded-circle object-fit-cover" width="40" height="40" />
+                                    </td>
+                                    <td>
+                                        <div class="d-flex flex-column">
+                                            <span class="fw-semibold">@emp.FullName</span>
+                                            <small class="text-muted">ID: @emp.Id</small>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-primary bg-opacity-10 text-primary">@emp.jobTitle?.Title</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex flex-column">
+                                            <a href="mailto:@emp.Email" class="text-decoration-none">@emp.Email</a>
+                                            <small class="text-muted">@emp.PhoneNumber</small>
+                                        </div>
+                                    </td>
+                                    <td class="fw-semibold">@emp.Salary.ToString("C")</td>
+                                    <td class="text-end">
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a href="/Employee/Details/@emp.Id" class="btn btn-outline-primary rounded-start-pill"
+                                               data-bs-toggle="tooltip" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a href="/Employee/Edit/@emp.Id" class="btn btn-outline-warning"
+                                               data-bs-toggle="tooltip" title="Edit">
+                                                <i class="fas fa-pen-to-square"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <img src="/images/empty.svg" alt="No employees found" style="max-width: 200px;" class="mb-4" />
+                    <h5 class="text-muted">No employees in this department</h5>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 12px;
+            border: none;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .object-fit-cover {
+            object-fit: cover;
+        }
+
+        .btn-group-sm .btn {
+            padding: 0.25rem 0.5rem;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        // Initialize tooltips
+        document.addEventListener('DOMContentLoaded', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+}
